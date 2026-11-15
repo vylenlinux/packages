@@ -9,7 +9,7 @@ import type {
 export function defineRepository(id: string): RepositoryDefinition {
     return {
         id,
-        url: `https://codeberg.org/api/v1/repos/vylen/${id}/contents/packages.json`
+        url: `https://codeberg.org/api/v1/repos/vylen/${id}/raw/packages.json`
     };
 }
 
