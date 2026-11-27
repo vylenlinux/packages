@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import {
-    CODEBERG_BASE,
+    BASE,
     SOURCE_LABELS
 } from '../../config.js';
 
@@ -93,7 +93,7 @@ export class ModalController {
 
         this.modalBody.innerHTML = templateEnvironment.renderString(templates.packageDetails, {
             package: pkg,
-            base: CODEBERG_BASE,
+            base: BASE,
 
             dependencyItems,
             requiredByItems,

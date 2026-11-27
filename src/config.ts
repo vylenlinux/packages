@@ -9,11 +9,11 @@ import type {
 export function defineRepository(id: string): RepositoryDefinition {
     return {
         id,
-        url: `https://codeberg.org/api/v1/repos/vylen/${id}/raw/packages.json`
+        url: `https://git.disroot.org/api/v1/repos/vylen/${id}/raw/packages.json`
     };
 }
 
-export const CODEBERG_BASE: string = 'https://codeberg.org/vylen';
+export const BASE: string = 'https://git.disroot.org/vylen';
 export const ITEMS_PER_PAGE: number = 50;
 
 export const REPOSITORIES: readonly RepositoryDefinition[] = [
