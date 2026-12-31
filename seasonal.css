@@ -26,11 +26,38 @@ html[data-season="new-year"] .new-year-overlay::after {
     left: 0;
     width: 100%;
     height: 9px;
-    background-image: radial-gradient(circle at 12px 5px, rgba(221, 198, 145, .82) 0 1.6px, transparent 2.4px), linear-gradient(180deg, transparent 0 3px, rgba(221, 198, 145, .2) 3px 4px, transparent 4px);
-    background-repeat: repeat-x;
-    background-size: 24px 9px, 100% 9px;
+    background: linear-gradient(180deg, transparent 0 3px, rgba(221, 198, 145, .28) 3px 4px, transparent 4px);
     content: "";
-    opacity: .68;
+    opacity: .8;
+}
+
+html[data-season="new-year"] .new-year-bulb {
+    position: absolute;
+    z-index: 1;
+    top: 2px;
+    left: var(--bulb-x);
+    width: var(--bulb-size);
+    height: var(--bulb-size);
+    border-radius: 50%;
+    background: #e2c77f;
+    opacity: .42;
+    box-shadow: 0 0 3px 1px rgba(226, 199, 127, .3);
+    transform: scale(.82);
+    animation: new-year-bulb-glow var(--bulb-duration) var(--bulb-delay) ease-in-out infinite alternate;
+}
+
+@keyframes new-year-bulb-glow {
+    from {
+        opacity: .38;
+        box-shadow: 0 0 3px 1px rgba(226, 199, 127, .26);
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        box-shadow: 0 0 9px 3px rgba(226, 199, 127, .68);
+        transform: scale(1.16);
+    }
 }
 
 @keyframes new-year-flake-fall {
@@ -48,5 +75,11 @@ html[data-season="new-year"] .new-year-overlay::after {
         top: var(--flake-y);
         animation: none;
         will-change: auto;
+    }
+
+    html[data-season="new-year"] .new-year-bulb {
+        opacity: .76;
+        animation: none;
+        transform: none;
     }
 }
