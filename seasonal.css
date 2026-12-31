@@ -1,0 +1,52 @@
+html[data-season="new-year"] .new-year-overlay {
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+html[data-season="new-year"] .new-year-flake {
+    position: absolute;
+    top: -1rem;
+    left: var(--flake-x);
+    color: rgba(255, 255, 255, .92);
+    font-size: var(--flake-size);
+    line-height: 1;
+    opacity: var(--flake-opacity);
+    text-shadow: 0 0 7px rgba(228, 211, 160, .38);
+    user-select: none;
+    will-change: transform;
+    animation: new-year-flake-fall var(--fall-duration) var(--fall-delay) linear infinite;
+}
+
+html[data-season="new-year"] .new-year-overlay::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 9px;
+    background-image: radial-gradient(circle at 12px 5px, rgba(221, 198, 145, .82) 0 1.6px, transparent 2.4px), linear-gradient(180deg, transparent 0 3px, rgba(221, 198, 145, .2) 3px 4px, transparent 4px);
+    background-repeat: repeat-x;
+    background-size: 24px 9px, 100% 9px;
+    content: "";
+    opacity: .68;
+}
+
+@keyframes new-year-flake-fall {
+    from {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate3d(var(--fall-drift), 110vh, 0) rotate(var(--flake-spin));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-season="new-year"] .new-year-flake {
+        top: var(--flake-y);
+        animation: none;
+        will-change: auto;
+    }
+}

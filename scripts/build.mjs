@@ -20,6 +20,8 @@ const templateDirectory = path.join(sourceDirectory, 'templates');
 const outputDirectory = path.join(rootDirectory, 'dist');
 const templatesOnly = process.argv.includes('--templates-only');
 
+const NEW_YEAR_STYLING_ENABLED = true;
+
 const environment = nunjucks.configure(templateDirectory, {
     autoescape: true,
     noCache: true,
@@ -34,8 +36,9 @@ function renderPage() {
             title: 'Vylen Linux :: Packages',
             name: 'Vylen Linux',
             description: 'A modern Linux distribution',
-            year: new Date().getFullYear()
-        },
+            year: new Date().getFullYear(),
+            season: (NEW_YEAR_STYLING_ENABLED ? 'new-year' : 'off')
+        }
     });
 }
 
@@ -51,6 +54,7 @@ async function build() {
 
     await writeFile(path.join(outputDirectory, 'index.html'), renderPage(), 'utf8');
     await cp(path.join(rootDirectory, 'style.css'), path.join(outputDirectory, 'style.css'));
+    await cp(path.join(rootDirectory, 'seasonal.css'), path.join(outputDirectory, 'seasonal.css'));
 
     if (!templatesOnly) await esbuild.build({
         entryPoints: [path.join(sourceDirectory, 'main.ts')],

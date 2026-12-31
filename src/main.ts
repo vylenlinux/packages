@@ -26,6 +26,10 @@ import {
 } from './features/theme/theme-controller.js';
 
 import {
+    initializeNewYearDecorations
+} from './features/theme/new-year-decorations.js';
+
+import {
     element
 } from './shared/dom.js';
 
@@ -47,6 +51,7 @@ class PackageAtlasApp {
 
     async initialize(): Promise<void> {
         new ThemeController().initialize();
+        initializeNewYearDecorations();
         this.bindGlobalEvents();
 
         try {
